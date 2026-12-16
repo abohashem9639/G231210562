@@ -1,0 +1,3 @@
+# Tum metin dosyalari LF satir sonu ile saklanir (Makefile Linux/WSL uzerinde calissin diye)
+* text=auto eol=lf
+*.pdf binary

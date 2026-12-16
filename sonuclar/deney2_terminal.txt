@@ -1,0 +1,78 @@
+[    0.261 ms] Üretici-Tüketici sistemi başlıyor: configs/deney2.cfg
+[    0.279 ms] === Yapilandirma ===  sure: 60 sn
+[    0.281 ms]   Tampon A    kapasite=20
+[    0.283 ms]   P1   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.284 ms]   P2   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.285 ms]   P3   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.286 ms]   P4   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.286 ms]   P5   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.287 ms]   P6   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.288 ms]   P7   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.289 ms]   P8   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.290 ms]   P9   uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.290 ms]   P10  uretici           girdi=-     cikti=A     periyot=10 ms
+[    0.291 ms]   C1   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.292 ms]   C2   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.293 ms]   C3   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.314 ms]   C4   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.315 ms]   C5   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.316 ms]   C6   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.317 ms]   C7   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.318 ms]   C8   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.319 ms]   C9   tuketici          girdi=A     cikti=-     periyot=10 ms
+[    0.320 ms]   C10  tuketici          girdi=A     cikti=-     periyot=10 ms
+[ 5013.538 ms] DURUM [  5 sn]  A 0/20 (giren 4940, çıkan 4940)  kilitlenme: 0
+[10025.089 ms] DURUM [ 10 sn]  A 0/20 (giren 9870, çıkan 9870)  kilitlenme: 0
+[15037.152 ms] DURUM [ 15 sn]  A 0/20 (giren 14798, çıkan 14798)  kilitlenme: 0
+[20047.812 ms] DURUM [ 20 sn]  A 0/20 (giren 19738, çıkan 19738)  kilitlenme: 0
+[25008.451 ms] DURUM [ 25 sn]  A 0/20 (giren 24634, çıkan 24634)  kilitlenme: 0
+[30019.248 ms] DURUM [ 30 sn]  A 0/20 (giren 29584, çıkan 29584)  kilitlenme: 0
+[35030.524 ms] DURUM [ 35 sn]  A 0/20 (giren 34524, çıkan 34524)  kilitlenme: 0
+[40041.288 ms] DURUM [ 40 sn]  A 3/20 (giren 39468, çıkan 39465)  kilitlenme: 0
+[45001.566 ms] DURUM [ 45 sn]  A 3/20 (giren 44368, çıkan 44365)  kilitlenme: 0
+[50013.157 ms] DURUM [ 50 sn]  A 3/20 (giren 49308, çıkan 49305)  kilitlenme: 0
+[55029.042 ms] DURUM [ 55 sn]  A 3/20 (giren 54230, çıkan 54227)  kilitlenme: 0
+[60040.574 ms] DURUM [ 60 sn]  A 4/20 (giren 59172, çıkan 59168)  kilitlenme: 0
+[60040.585 ms] Süre doldu, iş parçacıkları durduruluyor...
+[60073.399 ms] ==================== PERFORMANS RAPORU ====================
+[60073.412 ms] Yapılandırma: deney2.cfg   gerçek süre: 60.05 sn
+[60073.417 ms] Ad    Tur       Uretilen  Tuketln Atilan Kurban KilitOrtMs  Bloke#  BlokeTopMs  Bloke%
+[60073.425 ms] P1    uretici       5916        0      0      0      0.030       0         0.0    0.0%
+[60073.429 ms] P2    uretici       5918        0      0      0      0.026       0         0.0    0.0%
+[60073.432 ms] P3    uretici       5917        0      0      0      0.026       0         0.0    0.0%
+[60073.436 ms] P4    uretici       5916        0      0      0      0.027       0         0.0    0.0%
+[60073.439 ms] P5    uretici       5917        0      0      0      0.030       0         0.0    0.0%
+[60073.442 ms] P6    uretici       5917        0      0      0      0.028       0         0.0    0.0%
+[60073.445 ms] P7    uretici       5919        0      0      0      0.025       0         0.0    0.0%
+[60073.448 ms] P8    uretici       5919        0      0      0      0.025       0         0.0    0.0%
+[60073.451 ms] P9    uretici       5916        0      0      0      0.028       0         0.0    0.0%
+[60073.454 ms] P10   uretici       5917        0      0      0      0.030       0         0.0    0.0%
+[60073.458 ms] C1    tuketici         0     5917      0      0      0.026     291        43.8    0.1%
+[60073.550 ms] C2    tuketici         0     5916      0      0      0.028     345        52.0    0.1%
+[60073.554 ms] C3    tuketici         0     5918      0      0      0.025     262        47.0    0.1%
+[60073.557 ms] C4    tuketici         0     5918      0      0      0.025     291        42.0    0.1%
+[60073.561 ms] C5    tuketici         0     5915      0      0      0.030     293        47.9    0.1%
+[60073.565 ms] C6    tuketici         0     5918      0      0      0.024     256        39.2    0.1%
+[60073.568 ms] C7    tuketici         0     5916      0      0      0.027     297        40.2    0.1%
+[60073.615 ms] C8    tuketici         0     5918      0      0      0.025     231        38.7    0.1%
+[60073.619 ms] C9    tuketici         0     5915      0      0      0.030     345        50.7    0.1%
+[60073.622 ms] C10   tuketici         0     5917      0      0      0.027     312        42.5    0.1%
+[60073.625 ms] Tampon   Kap   Eklenen Cikarilan  SonAdet  OrtBekleyen MaksBekleyen
+[60073.636 ms] A         20     59172     59168        4         0.07            9
+[60073.720 ms] -----------------------------------------------------------
+[60073.723 ms] Toplam üretim (tampona ekleme)       : 59172
+[60073.725 ms] Toplam tüketim (tampondan alma)      : 59168
+[60073.728 ms] Verim (throughput)                   : 985.31 eleman/sn
+[60073.730 ms] Ortalama kilit bekleme süresi        : 0.0271 ms (118340 kilit alma)
+[60073.733 ms] Ortalama bloke süresi (olay başına)  : 0.152 ms (2923 olay)
+[60073.736 ms] Ortalama işlem başına bekleme        : 0.031 ms
+[60073.738 ms] Ortalama eleman tamponda bekleme     : 1.215 ms
+[60073.741 ms] Toplam bloke süresi / oranı          : 443.9 ms / 0.0% (iş parçacığı başına ortalama)
+[60073.743 ms] CPU kullanımı                        : 6.0% (tek çekirdek = 100%, 20 çekirdek)
+[60073.746 ms] Kilitlenme sayısı / sıklığı          : 0 / 0.00 dk^-1
+[60073.748 ms] Çözülemeyen kalıcı bloke             : 0
+[60073.750 ms] Kurban sayısı / atılan eleman        : 0 / 0
+[60073.751 ms] Uzun bloke uyarısı                   : 0
+[60073.753 ms] Dedektör analiz turu                 : 600
+[60073.755 ms] ===========================================================
+[60073.896 ms] Sonuçlar CSV dosyasına eklendi: sonuclar/sonuclar.csv

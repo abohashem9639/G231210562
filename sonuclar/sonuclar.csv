@@ -1,0 +1,6 @@
+yapilandirma,sure_sn,is_parcacigi,uretim,tuketim,verim_sn,ort_kilit_ms,ort_bloke_ms,ort_islem_bekleme_ms,ort_eleman_ms,bloke_orani_yuzde,cpu_yuzde,kilitlenme,kilitlenme_dk,cozulemeyen,atilan
+deney1.cfg,60.05,4,11830,11830,197.00,0.0121,0.088,0.020,0.081,0.08,1.49,0,0.00,0,0
+deney2.cfg,60.05,20,59172,59168,985.31,0.0271,0.152,0.031,1.215,0.04,5.98,0,0.00,0,0
+deney3.cfg,60.09,9,296,292,4.86,381.5900,568.837,785.968,1277.507,15.67,0.97,299,298.58,0,0
+deney4.cfg,60.05,14,4780,4780,79.60,0.0175,115.194,57.735,0.092,65.64,1.54,0,0.00,0,0
+deney5.cfg,60.12,12,3594,3594,59.79,0.0075,156.452,78.451,0.089,78.16,1.17,0,0.00,0,0

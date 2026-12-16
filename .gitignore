@@ -1,0 +1,10 @@
+build/
+uretici_tuketici
+uretici_tuketici.exe
+*.log
+loglar/
+*.o
+*.d
+
+# Odev dokumani (ders yurutucusune ait, repoya konmaz)
+Isletim_Sistemleri_2026_Donem_Projesi.pdf
