@@ -21,6 +21,7 @@
 
 #define MAKS_SATIR_UZUNLUGU 256
 #define VARSAYILAN_SURE_SN  20
+#define VARSAYILAN_PERIYOT_MS 10  /* zamanlaması yazılmamış iş parçacıkları için */
 
 /* ------------------------------------------------------------------ */
 /* Yardımcı fonksiyonlar                                               */
@@ -247,18 +248,21 @@ static int gecis3_isle(Yapilandirma *y, char *s, int satir_no)
     return 0;
 }
 
-/* Okunan yapılandırmanın tutarlılığını denetler. */
-static int dogrula(const Yapilandirma *y)
+/* Okunan yapılandırmanın tutarlılığını denetler; eksik periyotları
+ * varsayılan değerle tamamlar. */
+static int dogrula(Yapilandirma *y)
 {
     if (y->tampon_sayisi == 0 || y->is_parcacigi_sayisi == 0) {
         fprintf(stderr, "Yapilandirmada en az bir tampon ve bir is parcacigi olmali\n");
         return -1;
     }
     for (int i = 0; i < y->is_parcacigi_sayisi; i++) {
+        /* Proje dokümanındaki örnekte C3'ün zamanlaması yazılmamıştır; bu
+         * yüzden eksik zamanlama hata değil, uyarı olarak ele alınır. */
         if (y->is_parcaciklari[i].periyot_ms <= 0) {
-            fprintf(stderr, "'%s' icin zamanlama (ornek: %s:10) tanimlanmamis\n",
-                    y->is_parcaciklari[i].ad, y->is_parcaciklari[i].ad);
-            return -1;
+            y->is_parcaciklari[i].periyot_ms = VARSAYILAN_PERIYOT_MS;
+            fprintf(stderr, "UYARI: '%s' icin zamanlama tanimlanmamis, %d ms kullanilacak\n",
+                    y->is_parcaciklari[i].ad, VARSAYILAN_PERIYOT_MS);
         }
     }
     if (y->is_parcacigi_sayisi < 3)

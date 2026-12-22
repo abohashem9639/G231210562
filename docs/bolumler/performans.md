@@ -6,7 +6,7 @@
 
 - **Düşük ve yüksek yük:** Verim, teorik sınırın (200 ve 1000 eleman/sn) yaklaşık %98,5’ine ulaşmıştır. Senkronizasyonun maliyeti ihmal edilebilir düzeydedir.
 - **Darboğaz:** Verim üreticilerin hızıyla (80 eleman/sn) sınırlıdır. Tüketici sayısını artırmak sonucu değiştirmez.
-- **Döngüsel:** Her eleman ortalama üç kez tüketildiği için verim, üreticilerin hızının (20 eleman/sn) yaklaşık üç katıdır.
+- **Döngüsel:** Her eleman ortalama üç kez tüketildiği için verim, üreticilerin hızının (20 eleman/sn) yaklaşık üç katıdır. Bu değer çalıştırmaya göre değişir: A’daki elemanı ara iş parçacığının mı yoksa son tüketicinin mi alacağı uyanma sırasına bağlıdır. 40 saniyelik ek denemelerde verim 21–60 eleman/sn arasında ölçülmüştür.
 - **Kilitlenme:** Verim 6,24 eleman/sn’ye düşmüştür; iş parçacıkları zamanlarının çoğunu kilit bekleyerek geçirmiştir.
 
 ## 6.2 Bekleme süreleri

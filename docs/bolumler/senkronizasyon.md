@@ -10,7 +10,7 @@ Her tampon bir mutex ve iki koşul değişkeniyle korunur:
 
 ## 3.1 Karşılıklı dışlama
 
-Tamponun göstergeleri ve eleman sayısı yalnızca mutex tutulurken değiştirilir. Böylece iki üretici aynı yere yazamaz, iki tüketici aynı elemanı alamaz. Uyuma ve işleme kilit dışında yapılır; kilit çok kısa süre tutulur.
+Tamponun göstergeleri ve eleman sayısı yalnızca mutex tutulurken değiştirilir. Böylece iki üretici aynı yere yazamaz, iki tüketici aynı elemanı alamaz. Uyuma ve işleme kilit dışında yapılır; kilit çok kısa süre tutulur. Tek istisna Deney 3’tür: kilitlenmenin yapay olarak oluşması için iki kilidin alınması arasında 2 ms beklenir.
 
 ## 3.2 Koşul değişkenleri
 

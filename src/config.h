@@ -20,8 +20,9 @@
  *                   tüketicilerinin birlikte çalışması döngüsel bekleme
  *                   (circular wait) yani kilitlenme oluşturur.
  *
- * Satırların sırası önemli değildir: dosya iki geçişte okunur (önce
- * tampon ve süre tanımları, sonra bağlantılar ve zamanlamalar).
+ * Satırların sırası önemli değildir: dosya üç geçişte okunur (önce
+ * tampon ve süre tanımları, sonra bağlantılar, en son zamanlamalar).
+ * Zamanlaması yazılmamış iş parçacıkları için 10 ms varsayılır (uyarı verilir).
  * --------------------------------------------------------------------------
  */
 #ifndef CONFIG_H
