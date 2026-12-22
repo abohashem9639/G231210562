@@ -5,7 +5,7 @@
 Sistem, her biri tek bir sorumluluğu olan modüllerden oluşacak şekilde tasarlanmıştır. Bu modüler yapı hem kodun okunabilirliğini artırır hem de her bileşenin ayrı ayrı test edilip değerlendirilmesini kolaylaştırır.
 
 | Modül | Sorumluluk |
-|---|---|
+|--------------------------|----------------------------------------------------------|
 | Yapılandırma ayrıştırıcısı | Yapılandırma dosyasını okur, doğrular ve iç veri yapısına dönüştürür |
 | Sınırlı tampon | Dairesel tampon, ekleme/çıkarma işlemleri ve senkronizasyon |
 | Üretici | Belirli aralıklarla tamsayı üretip tampona ekleyen iş parçacığı |
