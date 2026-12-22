@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 170" font-family="Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2571a"/></marker></defs>
+<g fill="#e3ecfa" stroke="#2a6fdb"><rect x="30" y="55" width="150" height="60" rx="6"/><rect x="440" y="55" width="150" height="60" rx="6"/></g>
+<g fill="#1f2937"><text x="105" y="81">C1</text><text x="105" y="102" font-size="13">A kilidini tutuyor</text><text x="515" y="81">C2</text><text x="515" y="102" font-size="13">B kilidini tutuyor</text></g>
+<g stroke="#c2571a" stroke-width="1.8" fill="none" marker-end="url(#k)"><path d="M182 70Q310 20 438 70"/><path d="M438 100Q310 150 182 100"/></g>
+<g fill="#c2571a" font-size="13.5"><text x="310" y="34">B kilidini bekliyor</text><text x="310" y="146">A kilidini bekliyor</text></g>
+</svg>

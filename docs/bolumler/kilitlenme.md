@@ -1,24 +1,26 @@
 # 4. Kilitlenme Tespit Yöntemi
 
-## 4.1 Kaynak Çekişmesi ve Bekleme Grafiği (Wait-for Graph)
-`configs/deney3.cfg` senaryosunda yer alan ters sıralı kilit talepleri (`A+B>C1` ve `B+A>C2` örüntüsü), iş parçacıklarının birbirinin elindeki kaynakları beklemesine yol açarak klasik döngüsel bekleme zemini oluşturur. `src/deadlock.c` bileşeni, kaynak takip tablosundan anlık bir bekleme grafiği (wait-for graph) kurar. Bu grafikte yalnızca kilit sahipliğine dayalı kenarlar değil, tampon durumundan kaynaklanan boş/dolu tampon bekleme kenarları da yer alır; böylece hem doğrudan kilit döngüleri hem de kapasite kaynaklı zincirleme beklemeler görünür hale gelir.
+## 4.1 Bekleme grafiği
 
-Metinsel grafik gösterimi:
-`(Bekleyen İş Parçacığı) --[Kilit veya Boş/Dolu Tampon]--> (Tutucu/Engelleyici Küme)`.
-Deney 3'teki ilk kayıtta (`#1`, 200. ms) `A` için 5, `B` için 4 iş parçacığının çekiştiği ve `C1 -[B]-> C2 -[A]-> C1` döngüsünün oluştuğu; bir sonraki `#2` kaydında ise döngünün `C1 -[B]-> C4 -[A]-> C1` biçimine evrildiği izlenmiştir.
+İş parçacıkları tuttukları ve bekledikleri kaynakları ortak bir takip tablosuna yazar. Dedektör iş parçacığı bu tabloyu her 100 ms’de bir okuyarak bir bekleme grafiği (wait-for graph) kurar:
 
-## 4.2 Sabit Nokta (Fixpoint) Analizi ve İki Tur Onay
-Bekleme grafiğindeki her döngü kalıcı bir kilitlenme anlamına gelmeyebilir; zamanlama sapmaları geçici beklemeler üretebilir. Bu nedenle dedektör, sabit nokta (fixpoint) indirgemesi uygular:
+| Bekleyen | Kimi bekler? |
+|---|---|
+| Kilit bekleyen | Kilidi tutan iş parçacığını |
+| Boş tamponda bekleyen | O tampona üreten iş parçacıklarını |
+| Dolu tamponda bekleyen | O tampondan tüketen iş parçacıklarını |
 
-1. Mevcut grafikte ilerleyebilecek durumda olan (beklemesi çözülebilir veya engelleyici kümesi boşalan) iş parçacıkları ve bunlara bağlı kenarlar aşamalı olarak elenir.
-2. Kalan alt kümede hiçbir düğüm elenemez hale geldiğinde, kararlı kalan küme aday kilitlenme kümesi (sabit nokta) olarak kabul edilir.
+![Deney 3’te tespit edilen ilk kilitlenme](../grafikler/dongu.svg)
 
-Geçici gecikmelerin yanlış pozitif üretmesini engellemek için aday küme tek bir anlık okumayla kesinleştirilmez; ardışık analiz turlarında doğrulanır (iki tur onay yaklaşımı). Deney 3 koşusunda 600 analiz turu yürütülmüş ve 299 kilitlenme olayı raporlanmıştır.
+## 4.2 Tespit adımları
 
-## 4.3 Uzun Bloke Uyarıları ve Gözlemlenebilirlik
-Kilitlenme tespiti çalışırken, normalden uzun süren beklemeler erken uyarı mekanizmasıyla izlenir. Özellikle 1 saniyeden uzun süren bloke durumları için uzun bloke uyarısı üretilir (Deney 3'te 58 uyarı kaydedilmiştir). Bu uyarılar, döngü henüz tam onaylanmamış olsa bile sistemdeki çekişme şiddetini ve olası darboğazları raporlamaya yardımcı olur.
+1. İlerleyebilecek durumdaki iş parçacıkları grafikten elenir.
+2. Eleme, çıkarılacak kimse kalmayana kadar tekrarlanır.
+3. Geriye kalan küme aday kilitlenmedir.
+4. Aynı küme ardışık iki turda görülürse kilitlenme onaylanır. Böylece geçici beklemeler yanlış alarm üretmez.
 
-## 4.4 Kurban Seçimi, Rastgele Geri Çekilme ve Kurtarma
-Sabit nokta ve onay adımlarıyla kilitlenme doğrulandığında, döngüyü kırmak için bir kurban iş parçacığı seçilir. Kurban seçme ölçütü olarak öncelikli yaklaşım, en çok kaynak tutan iş parçacığının belirlenmesidir; çünkü bu kaynağın serbest bırakılması tek hamlede birden fazla bekleyen kenarı çözme potansiyeli taşır.
+Dedektör ayrıca aynı kilidi bekleyen iş parçacıklarını (kaynak çekişmesi) ve bir saniyeden uzun süren beklemeleri de raporlar.
 
-Seçilen kurban, ilgili kilitleri bırakıp geri çekilir; ardışık denemelerde aynı iş parçacıklarının yeniden kilitlenip senkronize çakışma (livelock) üretmesini önlemek için geri çekilme sonrasında rastgele geri çekilme (random backoff) uygulanır. Bekleyen iş parçacıkları ise `pthread_mutex_timedlock` (20 ms) dönüşlerinde kurban bayrağını ve kapanış durumunu kontrol ederek güvenli biçimde yeniden dener veya sonlanır. Deney 3 sonunda 299 kurban seçimine karşılık çözülemeyen kalıcı bloke sayısı 0 ve atılan eleman sayısı 0 olarak gerçekleşmiştir (toplam 381 üretim, 375 tüketim, 6,24 eleman/sn verim).
+## 4.3 Kurtarma
+
+Onaylanan kilitlenmede döngü kullanıcıya gösterilir ve en çok kaynak tutan iş parçacığı kurban seçilir. Kurban kilitlerini bırakır, rastgele bir süre bekler ve yeniden dener. Rastgele bekleme, aynı çakışmanın hemen tekrarlanma olasılığını azaltır.

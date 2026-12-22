@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#44546a"/></marker></defs>
+<g fill="#f4f6f9" stroke="#9aa7b8"><rect x="230" y="10" width="300" height="46" rx="6"/><rect x="230" y="236" width="300" height="46" rx="6"/></g>
+<g fill="#e3ecfa" stroke="#2a6fdb"><rect x="20" y="118" width="170" height="60" rx="6"/><rect x="295" y="118" width="170" height="60" rx="6"/><rect x="570" y="118" width="170" height="60" rx="6"/></g>
+<g fill="#1f2937"><text x="380" y="38">Yapılandırma dosyası</text><text x="105" y="153">Üreticiler</text><text x="380" y="144">Tamponlar</text><text x="380" y="164" font-size="12.5">mutex + koşul değişkenleri</text><text x="655" y="153">Tüketiciler</text><text x="380" y="264">Kilitlenme dedektörü</text></g>
+<g stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#o)"><path d="M190 148H293"/><path d="M465 148H568"/><path d="M380 56V116"/><path d="M230 33H105V116"/><path d="M530 33H655V116"/></g>
+<g stroke="#44546a" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#o)"><path d="M230 259H105V180"/><path d="M380 236V180"/><path d="M530 259H655V180"/></g>
+<g fill="#44546a" font-size="13"><text x="241" y="140">ekle</text><text x="516" y="140">al</text><text x="168" y="277">izler</text><text x="592" y="277">izler</text></g>
+</svg>
