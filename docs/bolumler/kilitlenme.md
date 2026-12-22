@@ -9,6 +9,7 @@ Deney 3'teki ilk kayıtta (`#1`, 200. ms) `A` için 5, `B` için 4 iş parçacı
 
 ## 4.2 Sabit Nokta (Fixpoint) Analizi ve İki Tur Onay
 Bekleme grafiğindeki her döngü kalıcı bir kilitlenme anlamına gelmeyebilir; zamanlama sapmaları geçici beklemeler üretebilir. Bu nedenle dedektör, sabit nokta (fixpoint) indirgemesi uygular:
+
 1. Mevcut grafikte ilerleyebilecek durumda olan (beklemesi çözülebilir veya engelleyici kümesi boşalan) iş parçacıkları ve bunlara bağlı kenarlar aşamalı olarak elenir.
 2. Kalan alt kümede hiçbir düğüm elenemez hale geldiğinde, kararlı kalan küme aday kilitlenme kümesi (sabit nokta) olarak kabul edilir.
 
