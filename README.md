@@ -2,6 +2,8 @@
 
 Sakarya Üniversitesi – İşletim Sistemleri 2026–2027 Güz dönem projesi.
 
+GitHub deposu: https://github.com/abohashem9639/G231210562
+
 Paylaşılan sınırlı tamponlar (bounded buffer) üzerinde eşzamanlı çalışan
 üretici/tüketici iş parçacıkları, mutex + koşul değişkeni ile senkronizasyon,
 Bekleme Grafiği (wait-for graph) tabanlı kilitlenme tespiti ve performans
